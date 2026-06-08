@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drink Recommendations</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="header">
+    <div class="container">
+        <div class="auth">
+            {{ if .user }}
+            <a href="/auth/profile" class="login-button">Профиль {{ .user }}</a>   <a href="/auth/logout" class="login-button">Выйти</a>
+            {{ else }}
+            <a href="/login" class="login-button">Войти</a>   <a href="/register" class="login-button">Регистрация</a>
+            {{ end }}
+        </div>
+    </div>
+</div>
+<h1>Список всех напитков</h1>
+<div class="drinks">
+    {{ range .drinks }}
+    <div class="drink">
+        <a href="/drink/{{ .ID }}">
+            <img src="/static/images/{{ .ID }}.jpeg" alt="{{ .Name }}">
+            <h2>{{ .Name }}</h2>
+        </a>
+    </div>
+    {{ end }}
+</div>
+</body>
+</html>

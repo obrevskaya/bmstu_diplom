@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ .drink.Name }}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<h1>{{ .drink.Name }}</h1>
+<img src="/static/images/{{ .drink.Image }}" alt="{{ .drink.Name }}">
+<p>{{ .drink.Description }}</p>
+<p>Type: {{ .drink.Type }}</p>
+<p>Alcohol Content: {{ .drink.AlcoholContent }}%</p>
+<p>Acidity: {{ .drink.Acidity }}</p>
+<p>Country: {{ .drink.Country }}</p>
+
+<h2>Recommended Drinks</h2>
+<div class="drinks">
+    {{ range .recommendedDrinks }}
+    <div class="drink">
+        <a href="/drink/{{ .ID }}">
+            <img src="/static/images/{{ .Image }}" alt="{{ .Name }}">
+            <h3>{{ .Name }}</h3>
+        </a>
+    </div>
+    {{ end }}
+</div>
+</body>
+</html>

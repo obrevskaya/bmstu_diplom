@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ панель</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="header">
+    <div class="container">
+        <div class="auth">
+            {{ if .user }}
+                 <a href="/auth/logout" class="login-button">Выйти</a>
+            {{ end }}
+        </div>
+    </div>
+</div>
+<h1>Админ панель</h1>
+<div class="admin-actions">
+    <a href="/admin/add-drink-page"><button>Добавить новый напиток</button></a>
+</div>
+<h2>Список напитков</h2>
+<div class="drinks">
+    {{ range .drinks }}
+    <div class="drink">
+        <a href="/drink/{{ .ID }}">
+            <img src="/static/images/{{ .ID }}.jpeg" alt="{{ .Name }}">
+            <h2>{{ .Name }}</h2>
+        </a>
+        <form action="/admin/delete-drink/{{ .ID }}" method="POST">
+            <button type="submit">Удалить</button>
+        </form>
+    </div>
+    {{ end }}
+</div>
+</body>
+</html>

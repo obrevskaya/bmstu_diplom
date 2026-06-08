@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ .drink.Name }}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="header">
+    <div class="container">
+        <div class="auth">
+            {{ if .user }}
+            <a href="/auth/profile" class="login-button">Профиль {{ .user }}</a>   <a href="/auth/logout" class="login-button">Выйти</a>
+            {{ else }}
+            <a href="/login" class="login-button">Войти</a>   <a href="/register" class="login-button">Регистрация</a>
+            {{ end }}
+        </div>
+    </div>
+</div>
+<a href="/" class="back-link">Вернуться к списку напитков</a> <!-- Ссылка на главную страницу -->
+<h1>{{ .drink.Name }}</h1>
+<div class="drink-container">
+    <div class="drink">
+        <img src="/static/images/{{ .drink.ID }}.jpeg" alt="{{ .drink.Name }}">
+    </div>
+    <div class="drink-info">
+        {{ if .user }}
+        <h2>Оцените напиток:</h2>
+        <form action="/drink/{{.drink.ID}}/rate" method="POST">
+            <label for="rating">Оценка (1-5):</label>
+            <input type="number" id="rating" name="rating" min="1" max="5" required>
+            <button type="submit">Отправить</button>
+        </form>
+        {{ end }}
+        <p>Цена: {{ .drink.Price }} руб.</p>
+        <p>Количество: {{ .drink.Count }} шт.</p>
+        <p>Тип: {{ .drink.Type }}</p>
+        <p>Страна: {{ .drink.Country }}</p>
+        <p>Содержание алкоголя: {{ .drink.Abv }}</p>
+        <p>Кислотность: {{ .drink.Acidity }}</p>
+    </div>
+</div>
+<div class="recommended">
+    <h2>Похожие напитки:</h2>
+    <div class="drinks">
+        {{ range .recommendedDrinks }}
+        <div class="drink">
+            <a href="/drink/{{ .ID }}">
+                <img src="/static/images/{{ .ID }}.jpeg" alt="{{ .Name }}">
+                <h3>{{ .Name }}</h3>
+            </a>
+        </div>
+        {{ end }}
+    </div>
+</div>
+</body>
+</html>

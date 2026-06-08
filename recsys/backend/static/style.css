@@ -1,0 +1,120 @@
+body {
+    background-color: #ffffff; /* Фиолетовый фон */
+    font-family: Arial, sans-serif;
+    color: #000000;
+    text-align: center; /* Центрирование текста */
+    margin: 0;
+    padding: 0;
+}
+
+h1, h2, h3 {
+    margin-top: 20px;
+}
+
+.back-link {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: #000000;
+    text-decoration: none;
+}
+
+.drinks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center; /* Центрирование изображений */
+    gap: 20px;
+}
+
+.drinksInfo {
+
+    text-align: left;
+    max-width: 400px;
+}
+
+.drink {
+    background-color: #ffffff; /* Темно-фиолетовый для карточек напитков */
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.drinksR {
+    background-color: #ffffff; /* Темно-фиолетовый для карточек напитков */
+    padding: 10px;
+    border-radius: 5px;
+}
+.drink img {
+    width:  200px;
+    height: auto;
+    border-radius: 5px;
+}
+
+.drink a {
+    color: #000000;
+    text-decoration: none;
+}
+
+.drink h2, .drink h3 {
+    margin: 10px 0;
+}
+
+p {
+    margin: 10px 0;
+}
+
+/*body {*/
+/*    background-color: #800080; !* Фиолетовый фон *!*/
+/*    font-family: Arial, sans-serif;*/
+/*    color: white;*/
+/*    text-align: center; !* Центрирование текста *!*/
+/*    margin: 0;*/
+/*    padding: 0;*/
+/*}*/
+
+/*h1, h2, h3 {*/
+/*    margin-top: 20px;*/
+/*}*/
+
+/*.back-link {*/
+/*    position: absolute;*/
+/*    top: 20px;*/
+/*    left: 20px;*/
+/*    color: white;*/
+/*    text-decoration: none;*/
+/*}*/
+
+.drink-container {
+    display: flex;
+    justify-content: center; /* Центрирование блока с напитком */
+    gap: 20px;
+    align-items: center; /* Выравнивание по центру по вертикали */
+    margin-top: 20px;
+}
+
+/*.drink {*/
+/*    background-color: #4b0082; !* Темно-фиолетовый для карточек напитков *!*/
+/*    padding: 10px;*/
+/*    border-radius: 5px;*/
+/*}*/
+
+/*.drink img {*/
+/*    width: 200px;*/
+/*    height: auto;*/
+/*    border-radius: 5px;*/
+/*}*/
+
+.drink-info {
+    text-align: left; /* Выравнивание текста описания по левому краю */
+    max-width: 400px; /* Ограничение ширины описания */
+}
+
+/*.recommended {*/
+/*    margin-top: 40px; !* Отступ между описанием и списком рекомендованных напитков *!*/
+/*}*/
+
+/*.drinks {*/
+/*    display: flex;*/
+/*    flex-wrap: wrap;*/
+/*    justify-content: center;*/
+/*    gap: 20px;*/
+/*}*/
